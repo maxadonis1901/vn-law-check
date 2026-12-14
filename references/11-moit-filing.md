@@ -62,7 +62,7 @@ Công khai đủ thông tin chủ sở hữu và các tài liệu ở mục "Tà
 
 ## Bước 4. Gắn biểu tượng
 - Khi hồ sơ được xác nhận, gắn biểu tượng xác nhận do hệ thống cấp lên site (điểm a khoản 2 Điều 45 NĐ 248/2026). Không tự chép ảnh logo.
-- Biểu tượng phải bấm vào được và dẫn tới đúng hồ sơ: `online.gov.vn/Home/WebDetails/<số>` hoặc `online.gov.vn/nen-tang/<mã>`.
+- Biểu tượng phải bấm vào được và dẫn tới đúng hồ sơ: `online.gov.vn/Home/WebDetails/<số>`, `online.gov.vn/CustomWebsiteDisplay.aspx?DocId=<số>` (hai dạng cũ) hoặc `online.gov.vn/nen-tang/<mã>` (dạng mới).
 - Bấm thử: hồ sơ phải đúng tên miền, đúng chủ sở hữu. Cổng trả trang cả với mã hồ sơ giả.
 
 ## Tài liệu công khai cần có
