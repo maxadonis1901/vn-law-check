@@ -73,7 +73,7 @@ scheme="${origin%%://*}"
 
 links="$(grep -oE 'href="[^"]+"|href='"'"'[^'"'"']+'"'" "$OUT/pages/index.html" | sed -E "s/^href=[\"']//; s/[\"']$//")"
 pages="$(while IFS= read -r h; do resolve "$entry_url" "$h"; done <<< "$links" \
-  | grep -iE 'chinh-sach|bao-mat|privacy|policy|dieu-khoan|terms|lien-he|contact|san-pham|product|cart|gio-hang|checkout|thanh-toan|login|dang-nhap|signin|register|dang-ky|signup' \
+  | grep -iE 'chinh-sach|bao-mat|privacy|policy|dieu-khoan|terms|khieu-nai|tranh-chap|phan-anh|gop-y|lien-he|contact|san-pham|product|cart|gio-hang|checkout|thanh-toan|login|dang-nhap|signin|register|dang-ky|signup' \
   | sort -u | head -n "$MAX_PAGES")"
 
 scripts="$(scripts_from_page "$OUT/pages/index.html" "$entry_url")"
