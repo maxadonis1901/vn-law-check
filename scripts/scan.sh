@@ -90,8 +90,14 @@ SIGNALS=(
   "PERMISSIONS|android\.permission\.(ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|ACCESS_BACKGROUND_LOCATION|READ_CONTACTS|WRITE_CONTACTS|CAMERA|RECORD_AUDIO|READ_SMS|RECEIVE_SMS|READ_CALL_LOG|READ_PHONE_STATE|READ_MEDIA_IMAGES|READ_MEDIA_VIDEO|READ_EXTERNAL_STORAGE|BODY_SENSORS|ACTIVITY_RECOGNITION)|NS(LocationWhenInUse|LocationAlways|LocationAlwaysAndWhenInUse|Contacts|Camera|Microphone|PhotoLibrary|PhotoLibraryAdd|UserTracking|HealthShare|HealthUpdate|SpeechRecognition|Motion)UsageDescription|\"(ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|ACCESS_BACKGROUND_LOCATION|READ_CONTACTS|CAMERA|RECORD_AUDIO|READ_SMS)\""
   "SDK_TRACKING|firebase_analytics|@react-native-firebase/analytics|firebase-analytics|FirebaseAnalytics|react-native-fbsdk|facebook_app_events|FBSDKCoreKit|com\.facebook\.android|appsflyer|react-native-adjust|com\.adjust\.sdk|adjust_sdk|react-native-branch|io\.branch|mixpanel|amplitude|@segment/analytics-react-native|AppTrackingTransparency|app_tracking_transparency|react-native-tracking-transparency"
   "ADS_SDK|google_mobile_ads|react-native-google-mobile-ads|play-services-ads|Google-Mobile-Ads-SDK|GoogleMobileAds|applovin|unity-ads|unity_ads|ironsource|admob"
-  "FOREIGN_HOST|amazonaws\.com|cloudfront\.net|firebaseio\.com|firebase\.json|\"firebase\"|firebase/firestore|vercel|netlify|wrangler|cloudflare|herokuapp|fly\.io|render\.com|azurewebsites"
+  "FOREIGN_HOST|amazonaws\.com|cloudfront\.net|firebaseio\.com|firebase\.json|\"firebase\"|firebase/firestore|vercel|netlify|wrangler|cdnjs\.cloudflare\.com|cloudflare|herokuapp|fly\.io|render\.com|azurewebsites"
 )
+
+# Thư viện JS tải từ CDN công cộng (cdnjs.cloudflare.com) không gửi dữ liệu cá nhân đi đâu, nên không tính là
+# hạ tầng nước ngoài. Mẫu FOREIGN_HOST có nhánh riêng cho tên này để grep -o trả về cả tên, rồi bỏ ở đây.
+skip_library_cdn() {
+  if [ "$1" = FOREIGN_HOST ]; then grep -viE ':cdnjs\.cloudflare\.com$' || true; else cat; fi
+}
 
 # Dùng biến FOUND_<TÊN> thay cho mảng kết hợp, vì macOS mặc định là bash 3.2 (không có declare -A)
 found() { local v="FOUND_$1"; [ "${!v:-0}" = 1 ]; }
@@ -122,7 +128,7 @@ for entry in "${SIGNALS[@]}"; do
       echo "[không] $name   (chỉ xét với mobile app)"; continue
     fi ;;
   esac
-  hits="$(grep "${GREP_ARGS[@]}" -e "$regex" "$DIR" 2>/dev/null | awk '!seen[$0]++' | head -n "$limit")"
+  hits="$(grep "${GREP_ARGS[@]}" -e "$regex" "$DIR" 2>/dev/null | awk '!seen[$0]++' | skip_library_cdn "$name" | head -n "$limit")"
   if [ "$name" = "FOREIGN_HOST" ] && [ -z "$hits" ]; then
     # Source code: nhận diện qua file cấu hình hosting
     hits="$(find "$DIR" -maxdepth 2 \( -name vercel.json -o -name netlify.toml -o -name firebase.json \
